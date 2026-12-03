@@ -15,6 +15,7 @@ const projectMenu = document.getElementById('project-menu');
 const projectPanel = document.getElementById('project-panel');
 const filterMenu = document.getElementById('project-filters');
 const navProjectList = document.getElementById('nav-project-list');
+let projectTilePreviewObserver;
 const accountDialog = document.getElementById('account-dialog');
 const accountStatus = document.getElementById('account-status');
 const accountForm = document.getElementById('account-form');
@@ -215,7 +216,7 @@ function renderProjects() {
       <article class="project-tile ${selected ? 'selected' : ''}" style="--tile-index:${index}">
         <span class="tile-art has-image" aria-hidden="true">
           <img src="${coverImage}" alt="">
-          ${canEmbedPreview ? `<iframe src="${previewUrl}" title="${escapeHtml(project.name)} live site thumbnail" loading="lazy" tabindex="-1" aria-hidden="true" sandbox="allow-forms allow-scripts allow-same-origin" referrerpolicy="strict-origin-when-cross-origin"></iframe>` : ''}
+          ${canEmbedPreview ? `<iframe data-preview-src="${previewUrl}" title="${escapeHtml(project.name)} ${project.status === 'Live' ? 'live site' : 'project'} thumbnail" loading="lazy" tabindex="-1" aria-hidden="true" sandbox="allow-forms allow-scripts allow-same-origin" referrerpolicy="strict-origin-when-cross-origin"></iframe>` : ''}
         </span>
         <button type="button" class="project-tile-select" data-project-index="${index}" aria-pressed="${selected}" aria-label="Show ${escapeHtml(project.name)}">
           <span class="tile-category">${escapeHtml(project.category)}</span>
@@ -227,6 +228,26 @@ function renderProjects() {
     `;
   }).join('');
 
+  projectTilePreviewObserver?.disconnect();
+  const tilePreviewFrames = projectMenu.querySelectorAll('iframe[data-preview-src]');
+  if ('IntersectionObserver' in window) {
+    projectTilePreviewObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const frame = entry.target;
+        frame.src = frame.dataset.previewSrc;
+        delete frame.dataset.previewSrc;
+        observer.unobserve(frame);
+      });
+    }, { root: projectMenu, rootMargin: '0px 400px' });
+    tilePreviewFrames.forEach((frame) => projectTilePreviewObserver.observe(frame));
+  } else {
+    tilePreviewFrames.forEach((frame) => {
+      frame.src = frame.dataset.previewSrc;
+      delete frame.dataset.previewSrc;
+    });
+  }
+
   projectMenu.querySelectorAll('.project-tile-select[data-project-index]').forEach((button) => {
     button.addEventListener('click', () => {
       state.selectedProject = Number(button.dataset.projectIndex);
@@ -234,6 +255,12 @@ function renderProjects() {
       const nextButton = projectMenu.querySelector(`.project-tile-select[data-project-index="${state.selectedProject}"]`);
       nextButton?.focus();
       nextButton?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    });
+  });
+  projectMenu.querySelectorAll('.project-tile').forEach((tile) => {
+    tile.addEventListener('click', (event) => {
+      if (event.target.closest('.project-tile-select')) return;
+      tile.querySelector('.project-tile-select')?.click();
     });
   });
 
@@ -249,7 +276,7 @@ function renderProjectDetails(project) {
   const previewMarkup = project.previewMode === 'illustration' && coverImage
     ? `
       <div class="project-preview">
-        <div class="preview-heading"><span>CONCEPT ARTWORK</span>${liveUrl ? `<a href="${liveUrl}" target="_blank" rel="noopener noreferrer">Open live project ↗</a>` : ''}</div>
+        <div class="preview-heading"><span>CONCEPT ARTWORK</span>${liveUrl ? `<a href="${liveUrl}" target="_blank" rel="noopener noreferrer">${project.status === 'Live' ? 'Open live project ↗' : 'Check project link ↗'}</a>` : ''}</div>
         <figure class="project-preview-art">
           <img src="${coverImage}" alt="Original concept artwork for ${escapeHtml(project.name)}">
           <figcaption>Original portfolio artwork — not a screenshot of the running application.</figcaption>
@@ -1223,7 +1250,6 @@ function setupInteractiveReveal() {
       context.drawImage(image, (width - imageWidth) / 2, (height - imageHeight) / 2, imageWidth, imageHeight);
 
       const elapsed = prefersReducedMotion ? 0 : performance.now() * 0.001;
-      const velocity = Math.min(1, Math.hypot(targetX - x, targetY - y) / 70);
       const maskCenter = maskSize / 2;
       maskContext.clearRect(0, 0, maskSize, maskSize);
       maskContext.save();

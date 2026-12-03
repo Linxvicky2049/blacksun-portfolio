@@ -1011,6 +1011,7 @@ h2 em, h1 em { color: var(--lime); font-style: normal; }
   border-radius: 22px;
   background: linear-gradient(165deg, rgba(18,26,38,0.92), rgba(9,14,21,0.92));
   color: var(--ink);
+  cursor: pointer;
   scroll-snap-align: start;
   transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
 }

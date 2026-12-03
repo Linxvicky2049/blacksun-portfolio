@@ -138,13 +138,14 @@
       "menuOrder": 3,
       "name": "3D BOUNCE · NEXUS CORE",
       "category": "Gaming",
-      "status": "Live",
-      "description": "A playable 3D bouncing game hosted on Replit. Open the live build to enter the Nexus Core experience.",
+      "status": "Unverified",
+      "description": "The submitted Replit deployment currently reports that no app is live at this address. The project link is kept here while a working deployment is restored.",
       "tech": ["3D Game", "Replit"],
       "repoUrl": "",
       "href": "https://3-d-bounce--victor4all2015.replit.app/",
       "previewUrl": "https://3-d-bounce--victor4all2015.replit.app/",
-      "source": "Live Replit deployment"
+      "previewMode": "illustration",
+      "source": "Submitted Replit deployment link"
     },
     {
       "id": "portfolio-website",
@@ -186,13 +187,14 @@
       "id": "velnut-luxury-page",
       "name": "VelNut Luxury Page",
       "category": "AI Experiments",
-      "status": "Live",
-      "description": "A cinematic product page for a premium peanut-butter brand, pairing bold visual storytelling with a polished live experience. Built with a Google AI Studio workflow.",
+      "status": "Unverified",
+      "description": "The published page currently shows an empty app shell because its referenced /src/main.tsx file is missing from the deployment. The repository link remains available while a working build is published.",
       "tech": ["TypeScript", "Google AI Studio"],
       "repoUrl": "https://github.com/Linxvicky2049/velnut-luxury-page",
       "href": "https://linxvicky2049.github.io/velnut-luxury-page/",
       "previewUrl": "https://linxvicky2049.github.io/velnut-luxury-page/",
-      "source": "GitHub Pages"
+      "previewMode": "illustration",
+      "source": "GitHub Pages deployment · empty app shell"
     },
     {
       "id": "jumia-inventory",
@@ -247,10 +249,10 @@
   "aiProjects": [
     {
       "title": "VelNut Luxury Page",
-      "description": "A live, cinematic product experience developed with a Google AI Studio workflow. Explore the published page and the public source.",
+      "description": "A Google AI Studio website prototype. Its current GitHub Pages deployment loads an empty app shell, so the project remains unverified until a working build is published.",
       "technology": ["Google AI Studio", "TypeScript"],
-      "status": "Live",
-      "kind": "Published project",
+      "status": "Unverified",
+      "kind": "Website prototype",
       "repoUrl": "https://github.com/Linxvicky2049/velnut-luxury-page",
       "href": "https://linxvicky2049.github.io/velnut-luxury-page/"
     }
