@@ -18,7 +18,7 @@ Open `http://localhost:3000`.
 
 ## Selected projects and previews
 
-The maintained project list is in `portfolio-data.json`. It includes project repositories, live websites, and CodePen practice work with direct links. Projects without a confirmed working deployment are marked `Unverified`. Their submitted direct links remain available, and CodePen embeds are shown as project previews when possible.
+The maintained project list is in `portfolio-data.json`. It includes project repositories, live websites, and CodePen practice work with direct links. Projects without a confirmed working deployment are marked `Unverified`. Their submitted direct links remain available, and CodePen embeds are shown as project previews when possible. ArtisanLink includes an expandable case study, an original concept illustration (not a product screenshot), and direct staging and repository links. Its staging server denies iframe embedding, so the portfolio uses the labeled illustration and opens the live site directly.
 
 Live previews are loaded in an iframe only after the matching project is selected. Some external sites may block iframe embedding; the direct live-project and GitHub links remain available.
 

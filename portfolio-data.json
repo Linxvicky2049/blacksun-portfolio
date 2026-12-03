@@ -46,6 +46,80 @@
       "source": "GitHub repository homepage"
     },
     {
+      "id": "artisanlink",
+      "name": "ArtisanLink",
+      "category": "Full-Stack",
+      "status": "In Development",
+      "description": "A full-stack marketplace connecting customers with skilled local artisans through service discovery, professional profiles, requests, quotations, bookings, and messaging.",
+      "tech": ["Node.js", "Express.js", "PostgreSQL", "PostGIS", "Socket.IO", "Supabase", "Paystack", "PWA"],
+      "repoUrl": "https://github.com/Linxvicky2049/artisanlink",
+      "href": "https://artisanlink-staging.onrender.com/",
+      "previewUrl": "https://artisanlink-staging.onrender.com/",
+      "previewMode": "illustration",
+      "coverImage": "assets/artisanlink-marketplace.svg",
+      "source": "ArtisanLink staging deployment and project brief",
+      "caseStudy": {
+        "overview": "ArtisanLink is a marketplace project focused on helping customers discover local professionals, review their services, and manage requests through a single web experience. Its staging site is available while development continues.",
+        "problem": "Finding a reliable tradesperson often means piecing together recommendations, portfolio examples, availability, and conversations across disconnected channels.",
+        "solution": "The project brief describes one connected workflow for service discovery, artisan profiles, customer requests, quotations, bookings, and customer–artisan communication.",
+        "features": [
+          {
+            "title": "Customer and artisan accounts",
+            "description": "Role-aware accounts, with a customer-to-artisan application path intended to keep the existing account and its history."
+          },
+          {
+            "title": "Profiles and verification",
+            "description": "Professional profiles are designed to bring together services, skills, portfolio work, availability, and service areas, with an artisan verification review flow."
+          },
+          {
+            "title": "Discovery and service requests",
+            "description": "Customers can explore services and professionals, then move into request, quotation, booking, and job-tracking workflows."
+          },
+          {
+            "title": "Private conversations",
+            "description": "The planned customer–artisan messaging workflow uses Socket.IO for real-time updates."
+          },
+          {
+            "title": "Operational tools",
+            "description": "The brief includes administrative review and moderation, notifications, and cloud-backed profile and portfolio media."
+          }
+        ],
+        "architecture": [
+          {
+            "title": "Web application",
+            "description": "Responsive HTML, CSS, and JavaScript with progressive-web-app support."
+          },
+          {
+            "title": "Application services",
+            "description": "Node.js and Express.js REST endpoints, with Socket.IO identified for real-time conversations."
+          },
+          {
+            "title": "Data and discovery",
+            "description": "PostgreSQL with PostGIS is specified for marketplace records and location-aware service discovery."
+          },
+          {
+            "title": "External services",
+            "description": "The supplied brief names Supabase, Resend, OPay, and Paystack as platform integrations."
+          }
+        ],
+        "engineeringDecisions": [
+          {
+            "title": "Keep account history on role upgrades",
+            "description": "The artisan application flow is designed to extend an existing customer account instead of creating a duplicate identity."
+          },
+          {
+            "title": "Separate payment purposes",
+            "description": "OPay is designated for verification-related payments; Paystack is designated for subscription billing."
+          },
+          {
+            "title": "Protect marketplace access",
+            "description": "The project brief specifies JWT authentication, bcrypt password hashing, role-based access control, and request validation."
+          }
+        ],
+        "visualNote": "This original marketplace illustration is portfolio artwork, not a screenshot of the running application. No authentic product screenshots were supplied."
+      }
+    },
+    {
       "id": "gaming-africa",
       "name": "Gaming Hub Africa",
       "category": "Gaming",

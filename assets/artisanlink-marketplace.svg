@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" fill="none">
+  <defs>
+    <linearGradient id="background" x1="70" y1="50" x2="1090" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#172B3A"/>
+      <stop offset="1" stop-color="#101820"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="782" y1="156" x2="1110" y2="504" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#18B6A4"/>
+      <stop offset="1" stop-color="#176B62"/>
+    </linearGradient>
+    <filter id="shadow" x="555" y="86" width="640" height="536" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="18"/>
+      <feGaussianBlur stdDeviation="18"/>
+      <feComposite in2="hardAlpha" operator="out"/>
+      <feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.3 0"/>
+      <feBlend in2="BackgroundImageFix" result="effect1_dropShadow"/>
+      <feBlend in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+    </filter>
+  </defs>
+  <rect width="1200" height="675" rx="28" fill="url(#background)"/>
+  <circle cx="142" cy="106" r="220" fill="#18B6A4" fill-opacity=".08"/>
+  <circle cx="1067" cy="590" r="280" fill="#F0B35B" fill-opacity=".055"/>
+  <path d="M0 548C196 456 282 626 478 520s251-63 390 4 216 55 332-15v166H0V548Z" fill="#0B141B" fill-opacity=".4"/>
+  <rect x="54" y="48" width="38" height="38" rx="12" fill="#18B6A4"/>
+  <path d="M73 56 60 78h8l5-8 5 8h8L73 56Z" fill="#F4F7F8"/>
+  <text x="105" y="75" fill="#F4F7F8" font-family="Arial, sans-serif" font-size="21" font-weight="700">artisan<tspan fill="#18B6A4">link.</tspan></text>
+  <rect x="54" y="124" width="250" height="30" rx="15" fill="#18B6A4" fill-opacity=".13" stroke="#18B6A4" stroke-opacity=".35"/>
+  <text x="70" y="144" fill="#70E1D2" font-family="Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.5">LOCAL SERVICES · MARKETPLACE CONCEPT</text>
+  <text x="54" y="222" fill="#F4F7F8" font-family="Arial, sans-serif" font-size="54" font-weight="700" letter-spacing="-2">The right hands.</text>
+  <text x="54" y="284" fill="#F4F7F8" font-family="Arial, sans-serif" font-size="54" font-weight="700" letter-spacing="-2">Right around you.</text>
+  <text x="57" y="330" fill="#BBCAC7" font-family="Arial, sans-serif" font-size="17">A connected way to find skilled local professionals,</text>
+  <text x="57" y="357" fill="#BBCAC7" font-family="Arial, sans-serif" font-size="17">explore their work, and manage service requests.</text>
+  <rect x="56" y="397" width="194" height="48" rx="13" fill="#18B6A4"/>
+  <text x="78" y="427" fill="#071C1D" font-family="Arial, sans-serif" font-size="15" font-weight="700">Discover the marketplace</text>
+  <rect x="266" y="397" width="166" height="48" rx="13" fill="#FFFFFF" fill-opacity=".06" stroke="#FFFFFF" stroke-opacity=".19"/>
+  <text x="290" y="427" fill="#E9F3F2" font-family="Arial, sans-serif" font-size="15" font-weight="600">Built for connection</text>
+  <rect x="56" y="505" width="428" height="88" rx="18" fill="#FFFFFF" fill-opacity=".045" stroke="#FFFFFF" stroke-opacity=".1"/>
+  <circle cx="91" cy="549" r="17" fill="#F0B35B" fill-opacity=".17"/>
+  <path d="M84 549h14m-7-7v14" stroke="#F0B35B" stroke-width="2" stroke-linecap="round"/>
+  <text x="121" y="543" fill="#E9F3F2" font-family="Arial, sans-serif" font-size="15" font-weight="700">One marketplace, connected workflows</text>
+  <text x="121" y="568" fill="#AEBFBB" font-family="Arial, sans-serif" font-size="13">Profiles · discovery · requests · conversations</text>
+  <g filter="url(#shadow)">
+    <rect x="600" y="112" width="536" height="446" rx="24" fill="#F4F7F8"/>
+    <path d="M624 112h488a24 24 0 0 1 24 24v48H600v-48a24 24 0 0 1 24-24Z" fill="#FFFFFF"/>
+    <circle cx="629" cy="152" r="13" fill="#18B6A4"/>
+    <path d="M629 144v16m-8-8h16" stroke="#F4F7F8" stroke-width="2" stroke-linecap="round"/>
+    <text x="652" y="158" fill="#142019" font-family="Arial, sans-serif" font-size="16" font-weight="700">Find a professional</text>
+    <rect x="1014" y="138" width="94" height="29" rx="14.5" fill="#E7F3EB"/>
+    <text x="1030" y="157" fill="#176B45" font-family="Arial, sans-serif" font-size="11" font-weight="700">CONCEPT UI</text>
+    <rect x="624" y="202" width="488" height="48" rx="12" fill="#FFFFFF" stroke="#DCE5DF"/>
+    <circle cx="647" cy="226" r="8" stroke="#718078" stroke-width="2"/>
+    <path d="m653 232 6 6" stroke="#718078" stroke-width="2" stroke-linecap="round"/>
+    <text x="671" y="231" fill="#718078" font-family="Arial, sans-serif" font-size="13">What service do you need?</text>
+    <rect x="624" y="267" width="488" height="88" rx="15" fill="#FFFFFF" stroke="#E1E9E3"/>
+    <circle cx="670" cy="311" r="25" fill="#E7F3EB"/>
+    <path d="m660 315 10-13 10 13v9h-20v-9Z" stroke="#176B45" stroke-width="2" stroke-linejoin="round"/>
+    <text x="710" y="301" fill="#142019" font-family="Arial, sans-serif" font-size="15" font-weight="700">Home &amp; repairs</text>
+    <text x="710" y="324" fill="#718078" font-family="Arial, sans-serif" font-size="12">Explore skilled local professionals</text>
+    <rect x="1015" y="293" width="72" height="34" rx="17" fill="#E7F3EB"/>
+    <text x="1032" y="315" fill="#176B45" font-family="Arial, sans-serif" font-size="12" font-weight="700">Explore</text>
+    <rect x="624" y="371" width="488" height="156" rx="15" fill="#EAF2ED"/>
+    <path d="M624 440c56-30 77 19 131-9 49-25 79-49 133-21 56 29 82-6 133-28 33-14 59 9 91-5v150H624V440Z" fill="#D6E6DC"/>
+    <path d="m658 486 82-68 82 48 73-64 71 48 70-35" stroke="#A3C9B0" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 9"/>
+    <circle cx="740" cy="418" r="10" fill="#176B45" stroke="#FFFFFF" stroke-width="4"/>
+    <circle cx="822" cy="466" r="10" fill="#18B6A4" stroke="#FFFFFF" stroke-width="4"/>
+    <circle cx="895" cy="402" r="10" fill="#F0B35B" stroke="#FFFFFF" stroke-width="4"/>
+    <circle cx="966" cy="450" r="10" fill="#176B45" stroke="#FFFFFF" stroke-width="4"/>
+    <circle cx="1036" cy="415" r="10" fill="#18B6A4" stroke="#FFFFFF" stroke-width="4"/>
+    <rect x="644" y="388" width="127" height="31" rx="15.5" fill="#FFFFFF"/>
+    <text x="660" y="408" fill="#176B45" font-family="Arial, sans-serif" font-size="11" font-weight="700">LOCATION DISCOVERY</text>
+  </g>
+  <rect x="879" y="574" width="257" height="38" rx="19" fill="#0B141B" fill-opacity=".78" stroke="#FFFFFF" stroke-opacity=".14"/>
+  <circle cx="898" cy="593" r="4" fill="#F0B35B"/>
+  <text x="911" y="597" fill="#D2E0DD" font-family="Arial, sans-serif" font-size="11" font-weight="600" letter-spacing=".8">ORIGINAL PORTFOLIO CONCEPT ART · NOT A PRODUCT SCREENSHOT</text>
+</svg>

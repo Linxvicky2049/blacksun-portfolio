@@ -55,6 +55,13 @@ function safeUrl(value) {
   }
 }
 
+function safeAssetPath(value) {
+  const assetPath = String(value ?? '');
+  return /^assets\/[a-z0-9][a-z0-9._/-]*$/i.test(assetPath) && !assetPath.split('/').includes('..')
+    ? assetPath
+    : '';
+}
+
 function apiUrl(path) {
   return `${API_BASE}${path}`;
 }
@@ -117,10 +124,11 @@ function renderProjects() {
   projectMenu.innerHTML = projects.map((project, index) => {
     const selected = index === state.selectedProject;
     const repoUrl = safeUrl(project.repoUrl);
+    const coverImage = safeAssetPath(project.coverImage);
     const initials = String(project.name || 'BS').split(/[\s.-]+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase();
     return `
       <button type="button" class="project-tile ${selected ? 'selected' : ''}" data-project-index="${index}" aria-pressed="${selected}" aria-label="Show ${escapeHtml(project.name)}">
-        <span class="tile-art" aria-hidden="true" style="--tile-index:${index}"><span>${escapeHtml(initials)}</span></span>
+        <span class="tile-art${coverImage ? ' has-image' : ''}" aria-hidden="true" style="--tile-index:${index}">${coverImage ? `<img src="${coverImage}" alt="">` : `<span>${escapeHtml(initials)}</span>`}</span>
         <span class="tile-category">${escapeHtml(project.category)}</span>
         <span class="tile-title">${escapeHtml(project.name)}</span>
         <span class="status-tag status-${escapeHtml(String(project.status).toLowerCase().replace(/[^a-z]+/g, '-'))}">${escapeHtml(project.status)}</span>
@@ -147,6 +155,25 @@ function renderProjectDetails(project) {
   const liveUrl = safeUrl(project.href);
   const previewUrl = safeUrl(project.previewUrl || (project.status === 'Live' ? project.href : ''));
   const repoUrl = safeUrl(project.repoUrl);
+  const coverImage = safeAssetPath(project.coverImage);
+  const previewMarkup = project.previewMode === 'illustration' && coverImage
+    ? `
+      <div class="project-preview">
+        <div class="preview-heading"><span>CONCEPT ARTWORK</span>${liveUrl ? `<a href="${liveUrl}" target="_blank" rel="noopener noreferrer">Open live project ↗</a>` : ''}</div>
+        <figure class="project-preview-art">
+          <img src="${coverImage}" alt="Original concept illustration for the ArtisanLink local-services marketplace">
+          <figcaption>Original portfolio artwork — not a screenshot of the running application.</figcaption>
+        </figure>
+      </div>
+    `
+    : previewUrl
+      ? `
+        <div class="project-preview">
+          <div class="preview-heading"><span>${project.status === 'Live' ? 'LIVE PREVIEW' : 'PROJECT PREVIEW'}</span><a href="${previewUrl}" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a></div>
+          <iframe src="${previewUrl}" title="${escapeHtml(project.name)} project preview" loading="lazy" sandbox="allow-forms allow-scripts allow-same-origin" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+        </div>
+      `
+      : '<div class="preview-placeholder"><span>PROJECT PREVIEW</span><p>An embedded preview is not available. Use the project link above or the repository link to open it directly.</p></div>';
   const tech = Array.isArray(project.tech) ? project.tech : [];
   projectPanel.innerHTML = `
     <div class="project-detail-copy">
@@ -160,17 +187,70 @@ function renderProjectDetails(project) {
       <p>${escapeHtml(project.description)}</p>
       <div class="project-tags">${tech.map((item) => `<span class="project-tech">${brandIconMarkup(item)}<span>${escapeHtml(item)}</span></span>`).join('')}</div>
       <div class="project-card-actions">
-        ${liveUrl ? `<a class="primary" href="${liveUrl}" target="_blank" rel="noopener noreferrer">${project.status === 'Live' ? 'Open live project ↗' : 'Open project link ↗'}</a>` : ''}
+        ${liveUrl ? `<a class="primary" href="${liveUrl}" target="_blank" rel="noopener noreferrer">${project.status === 'Live' ? 'Live preview' : 'View staging site'} ↗</a>` : ''}
         ${repoUrl ? `<a href="${repoUrl}" target="_blank" rel="noopener noreferrer">${actionIconMarkup("github")}<span>View repository</span></a>` : ''}
       </div>
       <p class="project-source">Source: ${escapeHtml(project.source || 'Public GitHub repository')}</p>
+      ${project.caseStudy ? `<button class="project-case-study-toggle" type="button" aria-expanded="false" aria-controls="project-case-study-${escapeHtml(project.id)}">Explore case study <span aria-hidden="true">↓</span></button>` : ''}
     </div>
-    ${previewUrl ? `
-      <div class="project-preview">
-        <div class="preview-heading"><span>${project.status === 'Live' ? 'LIVE PREVIEW' : 'PROJECT PREVIEW'}</span><a href="${previewUrl}" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a></div>
-        <iframe src="${previewUrl}" title="${escapeHtml(project.name)} project preview" loading="lazy" sandbox="allow-forms allow-scripts allow-same-origin" referrerpolicy="strict-origin-when-cross-origin"></iframe>
+    ${previewMarkup}
+    ${renderProjectCaseStudy(project)}
+  `;
+
+  const caseStudyToggle = projectPanel.querySelector('.project-case-study-toggle');
+  if (caseStudyToggle) {
+    const caseStudy = document.getElementById(`project-case-study-${project.id}`);
+    caseStudyToggle.addEventListener('click', () => {
+      const expanded = caseStudyToggle.getAttribute('aria-expanded') !== 'true';
+      caseStudyToggle.setAttribute('aria-expanded', String(expanded));
+      caseStudy.hidden = !expanded;
+    });
+  }
+}
+
+function renderProjectCaseStudy(project) {
+  const caseStudy = project.caseStudy;
+  if (!caseStudy) return '';
+
+  const renderItems = (items) => (Array.isArray(items) ? items : []).map((item) => `
+    <article class="case-study-item">
+      <h5>${escapeHtml(item.title)}</h5>
+      <p>${escapeHtml(item.description)}</p>
+    </article>
+  `).join('');
+  const caseStudyId = `project-case-study-${escapeHtml(project.id)}`;
+
+  return `
+    <section id="${caseStudyId}" class="project-case-study" aria-labelledby="${caseStudyId}-title" hidden>
+      <div class="case-study-heading">
+        <p class="eyebrow">FULL-STACK MARKETPLACE</p>
+        <h4 id="${caseStudyId}-title">${escapeHtml(project.name)} <span>— Engineering case study</span></h4>
+        <p>${escapeHtml(caseStudy.overview)}</p>
       </div>
-    ` : '<div class="preview-placeholder"><span>PROJECT PREVIEW</span><p>An embedded preview is not available. Use the project link above or the repository link to open it directly.</p></div>'}
+      <div class="case-study-grid">
+        <article class="case-study-item">
+          <h5>The problem</h5>
+          <p>${escapeHtml(caseStudy.problem)}</p>
+        </article>
+        <article class="case-study-item">
+          <h5>The approach</h5>
+          <p>${escapeHtml(caseStudy.solution)}</p>
+        </article>
+        <div class="case-study-group">
+          <h5>Marketplace workflows</h5>
+          <div class="case-study-list">${renderItems(caseStudy.features)}</div>
+        </div>
+        <div class="case-study-group">
+          <h5>System architecture</h5>
+          <div class="case-study-list">${renderItems(caseStudy.architecture)}</div>
+        </div>
+        <div class="case-study-group case-study-wide">
+          <h5>Engineering decisions</h5>
+          <div class="case-study-list case-study-decisions">${renderItems(caseStudy.engineeringDecisions)}</div>
+        </div>
+      </div>
+      <p class="case-study-visual-note">${escapeHtml(caseStudy.visualNote)}</p>
+    </section>
   `;
 }
 
