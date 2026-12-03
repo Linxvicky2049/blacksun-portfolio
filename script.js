@@ -501,7 +501,7 @@ function renderPortfolio(portfolio) {
 
 async function loadPortfolio() {
   try {
-    const localResponse = await fetch('./portfolio-data.json');
+    const localResponse = await fetch('./portfolio-data.json', { cache: 'no-store' });
     if (!localResponse.ok) throw new Error(`Portfolio data returned ${localResponse.status}.`);
     const localPortfolio = await localResponse.json();
     renderPortfolio(localPortfolio);
