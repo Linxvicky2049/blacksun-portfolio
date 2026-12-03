@@ -61,9 +61,10 @@ The contact API returns a direct-email fallback when SMTP credentials are missin
 
 ## Responsive interaction and icon system
 
-- Desktop: pointer-driven reveal with a larger radius and a slow circular-to-organic shape morph.
+- Desktop: pointer-driven reveal with six separately spaced, independently bobbing lava blobs and soft 3D highlights.
 - Tablet and mobile: pointer/touch events share the same renderer with smaller reveal radii and orientation-aware canvas resizing.
 - The reveal is a decorative fixed layer and uses `pointer-events: none`, so scrolling, navigation, buttons, and forms remain usable.
+- Scrollbars use a thin dark track with cyan-to-violet thumbs while retaining native scrolling.
 - Skill badges use Devicon SVGs for recognized technologies. Unsupported or unavailable icons fall back to readable two-letter marks and retain the technology name.
 - GitHub, LinkedIn, and email actions include inline SVG brand icons, so their core marks do not depend on a third-party icon font.
 

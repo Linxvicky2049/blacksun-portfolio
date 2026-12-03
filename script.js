@@ -1187,11 +1187,11 @@ function setupInteractiveReveal() {
   let frame = 0;
   let idleTimer = 0;
   let touchPointerId = null;
-  const bubbles = Array.from({ length: 7 }, (_, index) => ({
-    baseX: (Math.random() - 0.5) * 0.42,
-    baseY: ((index / 6) - 0.5) * 1.62,
-    radiusX: 0.27 + Math.random() * 0.13,
-    radiusY: 0.3 + Math.random() * 0.15,
+  const bubbles = Array.from({ length: 6 }, (_, index) => ({
+    baseX: (Math.random() - 0.5) * 0.84,
+    baseY: ((index / 5) - 0.5) * 2.4,
+    radiusX: 0.2 + Math.random() * 0.1,
+    radiusY: 0.17 + Math.random() * 0.08,
     phase: Math.random() * Math.PI * 2,
     speed: 0.38 + Math.random() * 0.58,
     drift: 0.08 + Math.random() * 0.1
@@ -1333,7 +1333,7 @@ function setupInteractiveReveal() {
       : width <= 1024
         ? REVEAL_CONFIG.tabletRadius
         : REVEAL_CONFIG.desktopRadius;
-    maskSize = radius * 3;
+    maskSize = radius * 3.5;
     canvas.width = Math.round(width * pixelRatio);
     canvas.height = Math.round(height * pixelRatio);
     maskCanvas.width = Math.round(maskSize * pixelRatio);
