@@ -47,6 +47,7 @@
     },
     {
       "id": "artisanlink",
+      "menuOrder": 4,
       "name": "ArtisanLink",
       "category": "Full-Stack",
       "status": "In Development",
@@ -121,6 +122,7 @@
     },
     {
       "id": "gaming-africa",
+      "menuOrder": 2,
       "name": "Gaming Hub Africa",
       "category": "Gaming",
       "status": "Live",
@@ -133,6 +135,7 @@
     },
     {
       "id": "3d-bounce",
+      "menuOrder": 3,
       "name": "3D BOUNCE · NEXUS CORE",
       "category": "Gaming",
       "status": "Live",
@@ -213,6 +216,7 @@
       "repoUrl": "",
       "href": "https://ts-academy-student-profile-api-assignment.onrender.com/pages/departments.html",
       "previewUrl": "https://ts-academy-student-profile-api-assignment.onrender.com/pages/departments.html",
+      "previewMode": "illustration",
       "source": "Render deployment · departments route"
     },
     {

@@ -62,8 +62,92 @@ function safeAssetPath(value) {
     : '';
 }
 
+function projectArtworkDataUri(project) {
+  const palettes = {
+    'break-app': ['#ff9b65', '#ffd46d', 'FOOD · DELIVERY'],
+    artisanlink: ['#57d5c1', '#b9f177', 'LOCAL SERVICES'],
+    'gaming-africa': ['#e86dff', '#64e6ff', 'AFRICAN GAMING'],
+    '3d-bounce': ['#5d9bff', '#75f4e3', '3D ARCADE'],
+    'portfolio-website': ['#f1ae62', '#ffec9a', 'CREATIVE PORTFOLIO'],
+    'ts-bank': ['#52d3a2', '#9dffd6', 'DIGITAL BANKING'],
+    'student-management-system': ['#7aa7ff', '#c4d7ff', 'EDUCATION'],
+    'velnut-luxury-page': ['#e8ae63', '#f7e1a3', 'LUXURY COMMERCE'],
+    'jumia-inventory': ['#ff784f', '#ffc066', 'INVENTORY'],
+    'student-profile-api': ['#83aaff', '#7fe5e0', 'STUDENT PROFILES'],
+    'codepen-gblwxwy': ['#9a82ff', '#f0a3ff', 'FRONT-END STUDY'],
+    'codepen-lebjpeq': ['#5cc9ee', '#b3f2a4', 'FRONT-END STUDY']
+  };
+  const [accent, highlight, label] = palettes[project.id] || ['#70c9ff', '#bbff53', 'PROJECT CONCEPT'];
+  const motifs = {
+    'break-app': `<circle r="43" fill="#08111a"/><path d="m-28 22 53-48 18 68Z" fill="${highlight}"/><circle cx="-4" cy="5" r="5" fill="${accent}"/><circle cx="20" cy="22" r="5" fill="${accent}"/>`,
+    artisanlink: `<path d="M-35-27h40l21 21-45 45-21-21Z" fill="${highlight}"/><path d="m-16-5 25 25m-3-47 20 20" fill="none" stroke="#08111a" stroke-linecap="round" stroke-width="9"/><circle cx="13" cy="-17" r="11" fill="${accent}"/>`,
+    'gaming-africa': `<path d="M-51-8q3-24 23-22h56q20 0 23 22l6 34q2 15-12 15-8 0-16-13H-29q-8 13-16 13-14 0-12-15Z" fill="#08111a"/><path d="M-32-8v27m-13-13h26" stroke="${highlight}" stroke-linecap="round" stroke-width="7"/><circle cx="29" cy="-4" r="7" fill="${accent}"/><circle cx="43" cy="10" r="7" fill="${highlight}"/>`,
+    '3d-bounce': `<circle r="39" fill="${highlight}"/><path d="M-36 13q31-45 72-21M-25 30q26-16 55-4M2-38q-17 36 2 76" fill="none" stroke="#08111a" stroke-linecap="round" stroke-width="6"/><circle cx="17" cy="-18" r="8" fill="#fff" fill-opacity=".72"/>`,
+    'portfolio-website': `<circle r="17" fill="${highlight}"/><path d="M0-51v18m0 66v18m-51-51h18m66 0h18m-87-36 13 13m46 46 13 13m0-72L23-23m-46 46-13 13" stroke="${highlight}" stroke-linecap="round" stroke-width="8"/><circle r="36" fill="none" stroke="${accent}" stroke-width="5"/>`,
+    'ts-bank': `<rect x="-47" y="-31" width="94" height="62" rx="11" fill="#08111a"/><path d="M-46-10h92" stroke="${highlight}" stroke-width="7"/><rect x="-31" y="2" width="21" height="16" rx="4" fill="${accent}"/><path d="M14 12h17" stroke="#fff" stroke-linecap="round" stroke-width="5"/>`,
+    'student-management-system': `<path d="M0-34q-21-13-43-4v68q23-9 43 4 20-13 43-4v-68Q20-47 0-34Z" fill="#08111a" stroke="${highlight}" stroke-width="5" stroke-linejoin="round"/><path d="M0-33v63m-30-45h16m-16 14h16m28-14h16m-16 14h16" stroke="${accent}" stroke-linecap="round" stroke-width="5"/>`,
+    'velnut-luxury-page': `<path d="M-34-30h68l-6 69h-56Z" fill="${highlight}"/><path d="M-30-18h60v12h-60Z" fill="#08111a"/><path d="M-17 12q-4-12 8-17 8-4 14 2 10-9 18 0 9 10 0 20L5 39-12 20q-5-3-5-8Z" fill="${accent}"/>`,
+    'jumia-inventory': `<path d="m0-45 42 23v48L0 49l-42-23v-48Z" fill="${highlight}"/><path d="M-42-22 0 2l42-24M0 2v47M-20-34l42 24" fill="none" stroke="#08111a" stroke-linejoin="round" stroke-width="6"/>`,
+    'student-profile-api': `<path d="m-48-9 48-27 48 27-48 27Z" fill="${highlight}"/><path d="M-27 3v18q27 21 54 0V3M48-9v28" fill="none" stroke="#08111a" stroke-linejoin="round" stroke-width="7"/><circle cx="48" cy="29" r="6" fill="${accent}"/>`,
+    'codepen-gblwxwy': `<path d="m-22-31-28 31 28 31m44-62 28 31-28 31M7-39l-14 78" fill="none" stroke="${highlight}" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>`,
+    'codepen-lebjpeq': `<path d="m0-47 42 24v47L0 48l-42-24v-47Z" fill="${accent}" fill-opacity=".82"/><path d="M-42-23 0 1l42-24M0 1v47m-21-60v24M21-35v24" fill="none" stroke="${highlight}" stroke-linejoin="round" stroke-width="5"/>`
+  };
+  const motif = motifs[project.id] || `<path d="m-24 1 17 17 35-39" fill="none" stroke="${highlight}" stroke-linecap="round" stroke-linejoin="round" stroke-width="9"/>`;
+  const title = escapeHtml(project.name || 'Project');
+  const category = escapeHtml(project.category || 'Portfolio project');
+  const artwork = `
+    <svg xmlns="http://www.w3.org/2000/svg" width="640" height="380" viewBox="0 0 640 380">
+      <defs>
+        <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="#172233"/><stop offset="1" stop-color="#070b12"/>
+        </linearGradient>
+        <radialGradient id="glow">
+          <stop stop-color="${accent}" stop-opacity=".42"/><stop offset="1" stop-color="${accent}" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="form" x1="0" y1="0" x2="1" y2="1">
+          <stop stop-color="${highlight}"/><stop offset="1" stop-color="${accent}"/>
+        </linearGradient>
+      </defs>
+      <rect width="640" height="380" fill="url(#bg)"/>
+      <path d="M0 312 190 190l96 59 134-156 220 159v128H0Z" fill="${accent}" opacity=".055"/>
+      <circle cx="460" cy="145" r="205" fill="url(#glow)"/>
+      <g fill="none" stroke="#dce8f8" stroke-opacity=".09">
+        <path d="M32 80h576M32 120h576M32 160h576M32 200h576M32 240h576M32 280h576"/>
+        <path d="M80 48v284M128 48v284M176 48v284M224 48v284M272 48v284M320 48v284M368 48v284M416 48v284M464 48v284M512 48v284M560 48v284"/>
+      </g>
+      <text x="34" y="38" fill="#d9e8f4" fill-opacity=".72" font-family="Arial,sans-serif" font-size="12" font-weight="700" letter-spacing="3">BLACKSUN · ORIGINAL ARTWORK</text>
+      <g transform="translate(405 169)">
+        <circle r="91" fill="${accent}" fill-opacity=".12" stroke="${accent}" stroke-opacity=".52" stroke-width="2"/>
+        <circle r="67" fill="none" stroke="${highlight}" stroke-opacity=".34"/>
+        <path d="M0-57 50-28 43 31 0 57-43 31-50-28Z" fill="url(#form)" fill-opacity=".88"/>
+        ${motif}
+        <circle cx="67" cy="-57" r="9" fill="${highlight}"/>
+        <circle cx="-72" cy="47" r="6" fill="${accent}"/>
+      </g>
+      <path d="M280 238c36-2 51-38 85-53s49 6 80 1" fill="none" stroke="url(#form)" stroke-linecap="round" stroke-width="3" opacity=".8"/>
+      <circle cx="300" cy="237" r="7" fill="${highlight}"/>
+      <circle cx="363" cy="196" r="5" fill="${accent}"/>
+      <rect x="34" y="283" width="572" height="64" rx="14" fill="#08101a" fill-opacity=".82" stroke="#ffffff" stroke-opacity=".11"/>
+      <text x="54" y="307" fill="${highlight}" font-family="Arial,sans-serif" font-size="11" font-weight="700" letter-spacing="2">${label}</text>
+      <text x="54" y="333" fill="#f3f6fb" font-family="Arial,sans-serif" font-size="21" font-weight="700" textLength="520" lengthAdjust="spacingAndGlyphs">${title}</text>
+      <text x="586" y="306" text-anchor="end" fill="#aebdce" font-family="Arial,sans-serif" font-size="10">${category}</text>
+    </svg>`;
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(artwork)}`;
+}
+
 function apiUrl(path) {
   return `${API_BASE}${path}`;
+}
+
+function orderedProjects() {
+  return (state.portfolio?.projects || [])
+    .map((project, index) => ({
+      project,
+      index,
+      order: Number.isFinite(project.menuOrder) ? project.menuOrder : index + 1
+    }))
+    .sort((a, b) => a.order - b.order || a.index - b.index)
+    .map(({ project }) => project);
 }
 
 async function request(path, options = {}) {
@@ -79,14 +163,14 @@ async function request(path, options = {}) {
 }
 
 function selectedProjects() {
-  const allProjects = state.portfolio?.projects || [];
+  const allProjects = orderedProjects();
   return state.filter === 'All'
     ? allProjects
     : allProjects.filter((project) => project.category === state.filter);
 }
 
 function renderNavigationProjects() {
-  const projects = state.portfolio?.projects || [];
+  const projects = orderedProjects();
   navProjectList.innerHTML = projects.map((project) => `
     <a href="#projects" data-project-id="${escapeHtml(project.id)}">${escapeHtml(project.name)}</a>
   `).join('');
@@ -124,11 +208,10 @@ function renderProjects() {
   projectMenu.innerHTML = projects.map((project, index) => {
     const selected = index === state.selectedProject;
     const repoUrl = safeUrl(project.repoUrl);
-    const coverImage = safeAssetPath(project.coverImage);
-    const initials = String(project.name || 'BS').split(/[\s.-]+/).filter(Boolean).slice(0, 2).map((part) => part[0]).join('').toUpperCase();
+    const coverImage = safeAssetPath(project.coverImage) || projectArtworkDataUri(project);
     return `
       <button type="button" class="project-tile ${selected ? 'selected' : ''}" data-project-index="${index}" aria-pressed="${selected}" aria-label="Show ${escapeHtml(project.name)}">
-        <span class="tile-art${coverImage ? ' has-image' : ''}" aria-hidden="true" style="--tile-index:${index}">${coverImage ? `<img src="${coverImage}" alt="">` : `<span>${escapeHtml(initials)}</span>`}</span>
+        <span class="tile-art has-image" aria-hidden="true" style="--tile-index:${index}"><img src="${coverImage}" alt=""></span>
         <span class="tile-category">${escapeHtml(project.category)}</span>
         <span class="tile-title">${escapeHtml(project.name)}</span>
         <span class="status-tag status-${escapeHtml(String(project.status).toLowerCase().replace(/[^a-z]+/g, '-'))}">${escapeHtml(project.status)}</span>
@@ -155,13 +238,13 @@ function renderProjectDetails(project) {
   const liveUrl = safeUrl(project.href);
   const previewUrl = safeUrl(project.previewUrl || (project.status === 'Live' ? project.href : ''));
   const repoUrl = safeUrl(project.repoUrl);
-  const coverImage = safeAssetPath(project.coverImage);
+  const coverImage = safeAssetPath(project.coverImage) || projectArtworkDataUri(project);
   const previewMarkup = project.previewMode === 'illustration' && coverImage
     ? `
       <div class="project-preview">
         <div class="preview-heading"><span>CONCEPT ARTWORK</span>${liveUrl ? `<a href="${liveUrl}" target="_blank" rel="noopener noreferrer">Open live project ↗</a>` : ''}</div>
         <figure class="project-preview-art">
-          <img src="${coverImage}" alt="Original concept illustration for the ArtisanLink local-services marketplace">
+          <img src="${coverImage}" alt="Original concept artwork for ${escapeHtml(project.name)}">
           <figcaption>Original portfolio artwork — not a screenshot of the running application.</figcaption>
         </figure>
       </div>
@@ -173,7 +256,15 @@ function renderProjectDetails(project) {
           <iframe src="${previewUrl}" title="${escapeHtml(project.name)} project preview" loading="lazy" sandbox="allow-forms allow-scripts allow-same-origin" referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
       `
-      : '<div class="preview-placeholder"><span>PROJECT PREVIEW</span><p>An embedded preview is not available. Use the project link above or the repository link to open it directly.</p></div>';
+      : `
+        <div class="project-preview">
+          <div class="preview-heading"><span>CONCEPT ARTWORK</span></div>
+          <figure class="project-preview-art">
+            <img src="${coverImage}" alt="Original concept artwork for ${escapeHtml(project.name)}">
+            <figcaption>Original portfolio artwork — not a screenshot of the running application.</figcaption>
+          </figure>
+        </div>
+      `;
   const tech = Array.isArray(project.tech) ? project.tech : [];
   projectPanel.innerHTML = `
     <div class="project-detail-copy">
@@ -255,7 +346,7 @@ function renderProjectCaseStudy(project) {
 }
 
 function selectProjectById(id) {
-  const allProjects = state.portfolio?.projects || [];
+  const allProjects = orderedProjects();
   const project = allProjects.find((entry) => entry.id === id);
   if (!project) return;
   state.filter = 'All';
@@ -1042,12 +1133,16 @@ function setupInteractiveReveal() {
   const canvas = document.getElementById('cursor-reveal');
   const context = canvas?.getContext('2d', { alpha: true, desynchronized: true });
   if (!canvas || !context) return;
+  const maskCanvas = document.createElement('canvas');
+  const maskContext = maskCanvas.getContext('2d', { alpha: true, desynchronized: true });
+  if (!maskContext) return;
 
   const image = new Image();
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   let pixelRatio = 1;
   let width = 0;
   let height = 0;
+  let maskSize = 0;
   let radius = REVEAL_CONFIG.desktopRadius;
   let x = 0;
   let y = 0;
@@ -1084,48 +1179,53 @@ function setupInteractiveReveal() {
       context.globalCompositeOperation = 'source-over';
       context.drawImage(image, (width - imageWidth) / 2, (height - imageHeight) / 2, imageWidth, imageHeight);
 
-      // Morph continuously between a clean spotlight and an organic, dust-like warp.
-      const elapsed = performance.now() * 0.001;
-      const morph = prefersReducedMotion ? 0 : (Math.sin(elapsed * 0.42) + 1) * 0.5;
+      const elapsed = prefersReducedMotion ? 0 : performance.now() * 0.001;
       const velocity = Math.min(1, Math.hypot(targetX - x, targetY - y) / 70);
-      const points = 84;
-      context.globalCompositeOperation = 'destination-in';
-      context.beginPath();
-      for (let index = 0; index <= points; index += 1) {
-        const angle = (index / points) * Math.PI * 2;
-        const wave = Math.sin(angle * 3 + elapsed * 1.7) * 0.095
-          + Math.cos(angle * 7 - elapsed * 1.15) * 0.052
-          + Math.sin(angle * 11 + elapsed * 0.8) * 0.025;
-        const dustWarp = morph * (0.20 + velocity * 0.16);
-        const r = radius * (1 + wave * dustWarp);
-        const px = x + Math.cos(angle) * r;
-        const py = y + Math.sin(angle) * r * (0.88 + morph * 0.08);
-        if (index === 0) context.moveTo(px, py);
-        else context.lineTo(px, py);
-      }
-      context.closePath();
-      const mask = context.createRadialGradient(x, y, radius * 0.12, x, y, radius * 1.12);
-      mask.addColorStop(0, `rgba(255,255,255,${opacity})`);
-      mask.addColorStop(0.58, `rgba(255,255,255,${opacity})`);
-      mask.addColorStop(0.82, `rgba(255,255,255,${opacity * 0.64})`);
-      mask.addColorStop(1, 'rgba(255,255,255,0)');
-      context.fillStyle = mask;
-      context.fill();
-      // Fine peripheral dust flecks add an airy, dissolving edge to the warp.
-      if (!prefersReducedMotion && morph > 0.35) {
-        for (let i = 0; i < 26; i += 1) {
-          const angle = (i / 26) * Math.PI * 2 + elapsed * 0.12;
-          const spread = radius * (0.91 + ((i * 17) % 11) / 35);
-          const px = x + Math.cos(angle) * spread;
-          const py = y + Math.sin(angle) * spread * 0.9;
-          context.globalAlpha = opacity * (0.12 + ((i * 7) % 9) / 35);
-          context.beginPath();
-          context.arc(px, py, 1 + (i % 3) * 0.65, 0, Math.PI * 2);
-          context.fillStyle = '#fff';
-          context.fill();
+      const sway = prefersReducedMotion ? 0 : Math.sin(elapsed * 1.15) * radius * 0.07;
+      const ripple = 0.035 + velocity * 0.045;
+      const drawBlob = (cx, cy, rx, ry, phase, amplitude) => {
+        const points = 56;
+        maskContext.beginPath();
+        for (let index = 0; index <= points; index += 1) {
+          const angle = (index / points) * Math.PI * 2;
+          const wave = Math.sin(angle * 2 + elapsed * 1.8 + phase) * amplitude
+            + Math.cos(angle * 3 - elapsed * 1.2 + phase) * amplitude * 0.48
+            + Math.sin(angle * 5 + elapsed * 0.85 - phase) * amplitude * 0.2;
+          const px = cx + Math.cos(angle) * rx * (1 + wave);
+          const py = cy + Math.sin(angle) * ry * (1 + wave);
+          if (index === 0) maskContext.moveTo(px, py);
+          else maskContext.lineTo(px, py);
         }
-        context.globalAlpha = 1;
-      }
+        maskContext.closePath();
+        maskContext.fill();
+      };
+
+      const maskCenter = maskSize / 2;
+      maskContext.clearRect(0, 0, maskSize, maskSize);
+      maskContext.save();
+      maskContext.filter = `blur(${Math.max(2, radius * 0.035)}px)`;
+      maskContext.fillStyle = '#fff';
+      drawBlob(maskCenter + sway, maskCenter, radius * 0.66, radius * 0.91, 0, ripple);
+      drawBlob(maskCenter - radius * 0.1 + sway, maskCenter - radius * 0.57, radius * 0.38, radius * 0.4, 1.5, ripple * 0.9);
+      drawBlob(maskCenter + radius * 0.27 + sway, maskCenter + radius * 0.08, radius * 0.4, radius * 0.48, 3.2, ripple * 0.85);
+      drawBlob(maskCenter - radius * 0.08 + sway, maskCenter + radius * 0.61, radius * 0.34, radius * 0.4, 4.7, ripple);
+      drawBlob(maskCenter + sway * 0.55, maskCenter - radius * 1.05, radius * 0.14, radius * 0.19, 2.4, ripple * 0.55);
+      maskContext.restore();
+
+      context.globalCompositeOperation = 'destination-in';
+      context.globalAlpha = opacity;
+      context.drawImage(maskCanvas, x - maskCenter, y - maskCenter, maskSize, maskSize);
+      context.globalAlpha = 1;
+      context.globalCompositeOperation = 'source-atop';
+      context.globalAlpha = opacity * 0.2;
+      context.beginPath();
+      context.moveTo(x - radius * 0.3, y - radius * 0.53);
+      context.bezierCurveTo(x - radius * 0.58, y - radius * 0.12, x - radius * 0.5, y + radius * 0.35, x - radius * 0.28, y + radius * 0.55);
+      context.strokeStyle = '#fff';
+      context.lineWidth = Math.max(2, radius * 0.055);
+      context.lineCap = 'round';
+      context.stroke();
+      context.globalAlpha = 1;
       context.globalCompositeOperation = 'source-over';
     }
 
@@ -1139,14 +1239,18 @@ function setupInteractiveReveal() {
     pixelRatio = Math.min(window.devicePixelRatio || 1, REVEAL_CONFIG.maxPixelRatio);
     width = window.innerWidth;
     height = window.innerHeight;
-    canvas.width = Math.round(width * pixelRatio);
-    canvas.height = Math.round(height * pixelRatio);
-    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     radius = width <= 600
       ? REVEAL_CONFIG.mobileRadius
       : width <= 1024
         ? REVEAL_CONFIG.tabletRadius
         : REVEAL_CONFIG.desktopRadius;
+    maskSize = radius * 3;
+    canvas.width = Math.round(width * pixelRatio);
+    canvas.height = Math.round(height * pixelRatio);
+    maskCanvas.width = Math.round(maskSize * pixelRatio);
+    maskCanvas.height = Math.round(maskSize * pixelRatio);
+    context.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
+    maskContext.setTransform(pixelRatio, 0, 0, pixelRatio, 0, 0);
     requestDraw();
   }
 

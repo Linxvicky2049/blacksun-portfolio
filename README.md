@@ -18,9 +18,9 @@ Open `http://localhost:3000`.
 
 ## Selected projects and previews
 
-The maintained project list is in `portfolio-data.json`. It includes project repositories, live websites, and CodePen practice work with direct links. Projects without a confirmed working deployment are marked `Unverified`. Their submitted direct links remain available, and CodePen embeds are shown as project previews when possible. ArtisanLink includes an expandable case study, an original concept illustration (not a product screenshot), and direct staging and repository links. Its staging server denies iframe embedding, so the portfolio uses the labeled illustration and opens the live site directly.
+The maintained project list is in `portfolio-data.json`. It includes project repositories, live websites, and CodePen practice work with direct links. Gaming Hub Africa and 3D BOUNCE are kept in the second and third positions in the project menu. Project cards use original, project-specific concept artwork when no supplied cover image exists; these illustrations are not represented as screenshots. Projects without a confirmed working deployment are marked `Unverified`. Their submitted direct links remain available, and CodePen embeds are shown as project previews when possible. ArtisanLink includes an expandable case study and direct staging and repository links. Its staging server denies iframe embedding, so the portfolio uses labeled concept artwork and opens the live site directly. The Student Profile API departments route also uses concept artwork rather than presenting its current "COMING SOON" response as a live preview.
 
-Live previews are loaded in an iframe only after the matching project is selected. Some external sites may block iframe embedding; the direct live-project and GitHub links remain available.
+Live previews are loaded in an iframe only after the matching project is selected. Some external sites may block iframe embedding; the direct live-project and GitHub links remain available. The cursor reveal uses an animated, layered lava-lamp-shaped mask over the existing background image and respects reduced-motion preferences.
 
 ## Firebase sign-in, admin edits, and update emails
 
