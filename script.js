@@ -209,24 +209,31 @@ function renderProjects() {
     const selected = index === state.selectedProject;
     const repoUrl = safeUrl(project.repoUrl);
     const coverImage = safeAssetPath(project.coverImage) || projectArtworkDataUri(project);
+    const previewUrl = safeUrl(project.previewUrl || (project.status === 'Live' ? project.href : ''));
+    const canEmbedPreview = previewUrl && project.previewMode !== 'illustration';
     return `
-      <button type="button" class="project-tile ${selected ? 'selected' : ''}" data-project-index="${index}" aria-pressed="${selected}" aria-label="Show ${escapeHtml(project.name)}">
-        <span class="tile-art has-image" aria-hidden="true" style="--tile-index:${index}"><img src="${coverImage}" alt=""></span>
-        <span class="tile-category">${escapeHtml(project.category)}</span>
-        <span class="tile-title">${escapeHtml(project.name)}</span>
-        <span class="status-tag status-${escapeHtml(String(project.status).toLowerCase().replace(/[^a-z]+/g, '-'))}">${escapeHtml(project.status)}</span>
-        ${repoUrl ? '<span class="repo-hint">' + BRAND_SVGS.github + ' GitHub repo</span>' : ''}
-      </button>
+      <article class="project-tile ${selected ? 'selected' : ''}" style="--tile-index:${index}">
+        <span class="tile-art has-image" aria-hidden="true">
+          <img src="${coverImage}" alt="">
+          ${canEmbedPreview ? `<iframe src="${previewUrl}" title="${escapeHtml(project.name)} live site thumbnail" loading="lazy" tabindex="-1" aria-hidden="true" sandbox="allow-forms allow-scripts allow-same-origin" referrerpolicy="strict-origin-when-cross-origin"></iframe>` : ''}
+        </span>
+        <button type="button" class="project-tile-select" data-project-index="${index}" aria-pressed="${selected}" aria-label="Show ${escapeHtml(project.name)}">
+          <span class="tile-category">${escapeHtml(project.category)}</span>
+          <span class="tile-title">${escapeHtml(project.name)}</span>
+          <span class="status-tag status-${escapeHtml(String(project.status).toLowerCase().replace(/[^a-z]+/g, '-'))}">${escapeHtml(project.status)}</span>
+          ${repoUrl ? '<span class="repo-hint">' + BRAND_SVGS.github + ' GitHub repo</span>' : ''}
+        </button>
+      </article>
     `;
   }).join('');
 
-  projectMenu.querySelectorAll('[data-project-index]').forEach((tile) => {
-    tile.addEventListener('click', () => {
-      state.selectedProject = Number(tile.dataset.projectIndex);
+  projectMenu.querySelectorAll('.project-tile-select[data-project-index]').forEach((button) => {
+    button.addEventListener('click', () => {
+      state.selectedProject = Number(button.dataset.projectIndex);
       renderProjects();
-      const nextTile = projectMenu.querySelector(`[data-project-index="${state.selectedProject}"]`);
-      nextTile?.focus();
-      nextTile?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+      const nextButton = projectMenu.querySelector(`.project-tile-select[data-project-index="${state.selectedProject}"]`);
+      nextButton?.focus();
+      nextButton?.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
     });
   });
 
@@ -252,7 +259,7 @@ function renderProjectDetails(project) {
     : previewUrl
       ? `
         <div class="project-preview">
-          <div class="preview-heading"><span>${project.status === 'Live' ? 'LIVE PREVIEW' : 'PROJECT PREVIEW'}</span><a href="${previewUrl}" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a></div>
+          <div class="preview-heading"><span>${project.status === 'Live' ? 'LIVE WEBSITE PREVIEW' : 'PROJECT PREVIEW'}</span><a href="${previewUrl}" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a></div>
           <iframe src="${previewUrl}" title="${escapeHtml(project.name)} project preview" loading="lazy" sandbox="allow-forms allow-scripts allow-same-origin" referrerpolicy="strict-origin-when-cross-origin"></iframe>
         </div>
       `
@@ -1153,9 +1160,45 @@ function setupInteractiveReveal() {
   let frame = 0;
   let idleTimer = 0;
   let touchPointerId = null;
+  const bubbles = Array.from({ length: 7 }, (_, index) => ({
+    baseX: (Math.random() - 0.5) * 0.42,
+    baseY: ((index / 6) - 0.5) * 1.62,
+    radiusX: 0.27 + Math.random() * 0.13,
+    radiusY: 0.3 + Math.random() * 0.15,
+    phase: Math.random() * Math.PI * 2,
+    speed: 0.38 + Math.random() * 0.58,
+    drift: 0.08 + Math.random() * 0.1
+  }));
 
   function requestDraw() {
     if (!frame && image.complete && image.naturalWidth) frame = requestAnimationFrame(draw);
+  }
+
+  function bubblePose(bubble, elapsed) {
+    const phase = elapsed * bubble.speed + bubble.phase;
+    return {
+      x: maskSize / 2 + bubble.baseX * radius + Math.sin(phase * 0.72) * radius * bubble.drift,
+      y: maskSize / 2 + bubble.baseY * radius + Math.sin(phase) * radius * bubble.drift,
+      radiusX: radius * bubble.radiusX * (1 + Math.sin(phase * 1.3) * 0.08),
+      radiusY: radius * bubble.radiusY * (1 + Math.cos(phase * 0.9) * 0.1),
+      phase
+    };
+  }
+
+  function drawBubblePath(targetContext, bubble, pose, amplitude, elapsed) {
+    const points = 56;
+    targetContext.beginPath();
+    for (let index = 0; index <= points; index += 1) {
+      const angle = (index / points) * Math.PI * 2;
+      const wave = Math.sin(angle * 2 + elapsed * bubble.speed + bubble.phase) * amplitude
+        + Math.cos(angle * 3 - elapsed * bubble.speed * 0.72 + bubble.phase) * amplitude * 0.46
+        + Math.sin(angle * 5 + elapsed * bubble.speed * 0.44 - bubble.phase) * amplitude * 0.2;
+      const px = pose.x + Math.cos(angle) * pose.radiusX * (1 + wave);
+      const py = pose.y + Math.sin(angle) * pose.radiusY * (1 + wave);
+      if (index === 0) targetContext.moveTo(px, py);
+      else targetContext.lineTo(px, py);
+    }
+    targetContext.closePath();
   }
 
   function draw() {
@@ -1181,50 +1224,70 @@ function setupInteractiveReveal() {
 
       const elapsed = prefersReducedMotion ? 0 : performance.now() * 0.001;
       const velocity = Math.min(1, Math.hypot(targetX - x, targetY - y) / 70);
-      const sway = prefersReducedMotion ? 0 : Math.sin(elapsed * 1.15) * radius * 0.07;
-      const ripple = 0.035 + velocity * 0.045;
-      const drawBlob = (cx, cy, rx, ry, phase, amplitude) => {
-        const points = 56;
-        maskContext.beginPath();
-        for (let index = 0; index <= points; index += 1) {
-          const angle = (index / points) * Math.PI * 2;
-          const wave = Math.sin(angle * 2 + elapsed * 1.8 + phase) * amplitude
-            + Math.cos(angle * 3 - elapsed * 1.2 + phase) * amplitude * 0.48
-            + Math.sin(angle * 5 + elapsed * 0.85 - phase) * amplitude * 0.2;
-          const px = cx + Math.cos(angle) * rx * (1 + wave);
-          const py = cy + Math.sin(angle) * ry * (1 + wave);
-          if (index === 0) maskContext.moveTo(px, py);
-          else maskContext.lineTo(px, py);
-        }
-        maskContext.closePath();
-        maskContext.fill();
-      };
-
       const maskCenter = maskSize / 2;
       maskContext.clearRect(0, 0, maskSize, maskSize);
       maskContext.save();
-      maskContext.filter = `blur(${Math.max(2, radius * 0.035)}px)`;
+      maskContext.filter = `blur(${Math.max(2, radius * 0.025)}px)`;
       maskContext.fillStyle = '#fff';
-      drawBlob(maskCenter + sway, maskCenter, radius * 0.66, radius * 0.91, 0, ripple);
-      drawBlob(maskCenter - radius * 0.1 + sway, maskCenter - radius * 0.57, radius * 0.38, radius * 0.4, 1.5, ripple * 0.9);
-      drawBlob(maskCenter + radius * 0.27 + sway, maskCenter + radius * 0.08, radius * 0.4, radius * 0.48, 3.2, ripple * 0.85);
-      drawBlob(maskCenter - radius * 0.08 + sway, maskCenter + radius * 0.61, radius * 0.34, radius * 0.4, 4.7, ripple);
-      drawBlob(maskCenter + sway * 0.55, maskCenter - radius * 1.05, radius * 0.14, radius * 0.19, 2.4, ripple * 0.55);
+      const poses = bubbles.map((bubble) => bubblePose(bubble, elapsed));
+      poses.forEach((pose, index) => {
+        drawBubblePath(maskContext, bubbles[index], pose, prefersReducedMotion ? 0.035 : 0.11, elapsed);
+        maskContext.fill();
+      });
       maskContext.restore();
 
       context.globalCompositeOperation = 'destination-in';
       context.globalAlpha = opacity;
       context.drawImage(maskCanvas, x - maskCenter, y - maskCenter, maskSize, maskSize);
-      context.globalAlpha = 1;
       context.globalCompositeOperation = 'source-atop';
-      context.globalAlpha = opacity * 0.2;
-      context.beginPath();
-      context.moveTo(x - radius * 0.3, y - radius * 0.53);
-      context.bezierCurveTo(x - radius * 0.58, y - radius * 0.12, x - radius * 0.5, y + radius * 0.35, x - radius * 0.28, y + radius * 0.55);
-      context.strokeStyle = '#fff';
-      context.lineWidth = Math.max(2, radius * 0.055);
-      context.lineCap = 'round';
-      context.stroke();
+      context.globalAlpha = opacity * 0.72;
+      poses.forEach((pose, index) => {
+        const bubble = bubbles[index];
+        const highlight = context.createRadialGradient(
+          x + pose.x - pose.radiusX * 0.32,
+          y + pose.y - pose.radiusY * 0.34,
+          0,
+          x + pose.x,
+          y + pose.y,
+          Math.max(pose.radiusX, pose.radiusY) * 1.12
+        );
+        highlight.addColorStop(0, 'rgba(255,255,255,0.42)');
+        highlight.addColorStop(0.28, 'rgba(111,225,255,0.16)');
+        highlight.addColorStop(1, 'rgba(4,9,20,0)');
+        context.beginPath();
+        context.ellipse(x + pose.x, y + pose.y, pose.radiusX, pose.radiusY, 0, 0, Math.PI * 2);
+        context.fillStyle = highlight;
+        context.fill();
+
+        const shade = context.createRadialGradient(
+          x + pose.x + pose.radiusX * 0.56,
+          y + pose.y + pose.radiusY * 0.48,
+          0,
+          x + pose.x,
+          y + pose.y,
+          Math.max(pose.radiusX, pose.radiusY) * 1.2
+        );
+        shade.addColorStop(0, 'rgba(1,4,12,0.32)');
+        shade.addColorStop(0.72, 'rgba(2,8,18,0.08)');
+        shade.addColorStop(1, 'rgba(2,8,18,0)');
+        context.fillStyle = shade;
+        context.fill();
+
+        context.beginPath();
+        context.ellipse(
+          x + pose.x - pose.radiusX * 0.28,
+          y + pose.y - pose.radiusY * 0.24,
+          pose.radiusX * 0.17,
+          pose.radiusY * 0.42,
+          -0.28,
+          -Math.PI * 0.42,
+          Math.PI * 0.42
+        );
+        context.strokeStyle = `rgba(255,255,255,${0.17 + bubble.drift * 0.4})`;
+        context.lineWidth = Math.max(1.5, radius * 0.018);
+        context.lineCap = 'round';
+        context.stroke();
+      });
       context.globalAlpha = 1;
       context.globalCompositeOperation = 'source-over';
     }
